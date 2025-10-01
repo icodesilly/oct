@@ -1,0 +1,127 @@
+/* Enhanced Parallax Pages Effects */
+.ll-wrap {
+  --page-depth: 1000px;
+  position: relative;
+  perspective: var(--page-depth);
+  background: linear-gradient(to bottom, #1a0a0f 0%, #0a0508 100%);
+}
+
+.ll-page {
+  transform-style: preserve-3d;
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.ll-parallax {
+  transform-style: preserve-3d;
+  transition: transform 0.3s ease-out;
+}
+
+.ll-layer {
+  position: absolute;
+  inset: 0;
+  transition: transform 0.2s ease-out;
+}
+
+.ll-layer.back {
+  background: radial-gradient(
+    circle at calc(50% + calc(var(--mouse-x, 0) * 30px)) calc(50% + calc(var(--mouse-y, 0) * 30px)),
+    var(--accent) 0%,
+    transparent 70%
+  );
+  filter: blur(20px);
+  opacity: 0.5;
+  transform: translateZ(-100px);
+}
+
+.ll-layer.hearts {
+  opacity: 0.6;
+  mix-blend-mode: screen;
+  transform: translateZ(-50px);
+}
+
+.ll-layer.glow {
+  background: radial-gradient(
+    circle at calc(50% + calc(var(--mouse-x, 0) * 50px)) calc(50% + calc(var(--mouse-y, 0) * 50px)),
+    rgba(255, 111, 159, 0.3) 0%,
+    transparent 70%
+  );
+  filter: blur(30px);
+  transform: translateZ(-25px);
+}
+
+.ll-layer.particles {
+  transform: translateZ(-75px);
+}
+
+.ll-layer.light-rays {
+  background: 
+    repeating-linear-gradient(
+      120deg,
+      rgba(255, 111, 159, 0.05) 0%,
+      transparent 7%,
+      transparent 10%,
+      rgba(255, 111, 159, 0.05) 14%
+    );
+  transform: translateZ(-90px) rotate(calc(var(--mouse-x, 0) * 5deg));
+  opacity: 0.7;
+  filter: blur(3px);
+}
+
+.floating-particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: rgba(255, 111, 159, 0.6);
+  border-radius: 50%;
+  left: var(--x);
+  top: var(--y);
+  filter: blur(1px);
+  animation: float-particle 6s ease-in-out infinite;
+  animation-delay: var(--delay);
+}
+
+.text-glow {
+  position: relative;
+  color: #fff;
+  text-shadow: 
+    0 0 10px rgba(255, 111, 159, 0.5),
+    0 0 20px rgba(255, 111, 159, 0.3),
+    0 0 30px rgba(255, 111, 159, 0.2);
+  animation: pulse-glow 4s ease-in-out infinite;
+}
+
+.ll-line {
+  transform: perspective(var(--page-depth)) 
+             rotateX(calc(var(--mouse-y, 0) * 5deg)) 
+             rotateY(calc(var(--mouse-x, 0) * -5deg));
+  transition: transform 0.2s ease-out;
+}
+
+@keyframes float-particle {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.6;
+  }
+  50% {
+    transform: translate(
+      calc(var(--mouse-x, 0) * 30px),
+      calc(var(--mouse-y, 0) * 30px - 20px)
+    ) scale(1.5);
+    opacity: 1;
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    text-shadow: 
+      0 0 10px rgba(255, 111, 159, 0.5),
+      0 0 20px rgba(255, 111, 159, 0.3),
+      0 0 30px rgba(255, 111, 159, 0.2);
+  }
+  50% {
+    text-shadow: 
+      0 0 15px rgba(255, 111, 159, 0.6),
+      0 0 25px rgba(255, 111, 159, 0.4),
+      0 0 35px rgba(255, 111, 159, 0.3);
+  }
+}
